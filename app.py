@@ -16,6 +16,41 @@ st.set_page_config(
     page_icon="🍁",
     layout="wide"
 )
+# ============================================================
+# PASSWORD PROTECTION
+# ============================================================
+
+def check_password():
+
+    if st.session_state.get("authenticated", False):
+        return True
+
+    st.title("🍁 TradeWatch Canada")
+    st.write("Enter the access password to explore the dashboard.")
+
+    password = st.text_input(
+        "Access password",
+        type="password"
+    )
+
+    if st.button("Continue"):
+        try:
+            correct_password = st.secrets["app_password"]
+        except Exception:
+            st.error("Password protection is not configured yet.")
+            return False
+
+        if password == correct_password:
+            st.session_state["authenticated"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect password.")
+
+    return False
+
+
+if not check_password():
+    st.stop()
 
 # ============================================================
 # OFFICIAL AND RESEARCH SOURCES
